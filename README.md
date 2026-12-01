@@ -1,6 +1,6 @@
 # Claude TOPBAR
 
-Um mascotinho na **barra de menus do Mac** que mostra, em tempo real, o que o **Claude Code** está fazendo — sem precisar ficar olhando o terminal.
+Um mascotinho no **topo da tela** — na barra de menus do Mac ou numa pílula flutuante no Windows — que mostra, em tempo real, o que o **Claude Code** está fazendo — sem precisar ficar olhando o terminal.
 
 Feito por **Fábio Domiciano** · Instagram [@ofabiodomiciano](https://instagram.com/ofabiodomiciano)
 
@@ -37,6 +37,8 @@ Feito por **Fábio Domiciano** · Instagram [@ofabiodomiciano](https://instagram
 
 ## Instalar
 
+### Mac
+
 Precisa de macOS 13 ou mais novo e das ferramentas de linha de comando do Xcode (`xcode-select --install`).
 
 ```bash
@@ -57,11 +59,35 @@ Para abrir sozinho sempre que você entrar no Mac:
 
 **Mac com notch e barra cheia?** Se o mascote sumir atrás do notch, use clique direito → *Texto na barra* → *Só quando estiver ativo* ou *Nunca*.
 
+### Windows
+
+Precisa de Windows 10 ou 11 e do Claude Code instalado. Não precisa instalar mais nada: o instalador compila o app com o .NET Framework que já vem no Windows.
+
+1. Baixe o projeto: botão verde **Code → Download ZIP** (ou `git clone https://github.com/ofabiodomiciano/claude-topbar.git`) e extraia.
+2. Abra a pasta `windows` e dê dois cliques em **`instalar.cmd`**.
+
+Pronto: uma pílula com o mascote aparece no topo da tela, e um ícone dele fica na bandeja (perto do relógio). O instalador também faz ele abrir sozinho quando você entra no Windows.
+
+- **Clique** na pílula → vai para a janela do Claude (Windows Terminal, VS Code...).
+- **Clique direito** → o mesmo menu do Mac (detalhes, sessões, opções, testar animação).
+- **Arraste** a pílula para onde quiser; *Voltar a pílula para o centro* no menu desfaz.
+- Prefere sem pílula? Menu → desmarque *Mostrar a pílula no topo*: fica só o ícone da bandeja e os balões.
+
+Para desinstalar, no PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File windows\instalar.ps1 -Remover
+```
+
+> A versão Windows é nova: se algo não funcionar, abra uma [issue](https://github.com/ofabiodomiciano/claude-topbar/issues).
+
 ## Atualizar
 
 ```bash
-git pull && ./install.sh
+git pull && ./install.sh                       # Mac
 ```
+
+No Windows, baixe de novo e rode o `instalar.cmd`.
 
 ## Desinstalar
 
@@ -75,7 +101,7 @@ Remove os hooks, o app e devolve o seu statusline original.
 
 1. Hooks do Claude Code (`hooks/topbar-hook.sh`) gravam o estado de cada sessão em `~/.claude/topbar/`.
 2. O statusline (`hooks/topbar-statusline.sh`) guarda o limite de contexto e o uso do plano.
-3. O app (Swift + AppKit, sem dependências) lê esses arquivos e desenha o mascote 20 vezes por segundo.
+3. O app lê esses arquivos e desenha o mascote 20 vezes por segundo: no Mac em Swift + AppKit (`Sources/`), no Windows em C# + WinForms (`windows/`). Nenhum dos dois tem dependências.
 
 Nada sai do seu computador.
 

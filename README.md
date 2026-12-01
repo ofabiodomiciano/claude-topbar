@@ -4,11 +4,13 @@ Um mascotinho na **barra de menus do Mac** que mostra, em tempo real, o que o **
 
 Feito por **Fábio Domiciano** · Instagram [@ofabiodomiciano](https://instagram.com/ofabiodomiciano)
 
-```
-[🦀] [Opus 5.5]  Forjando...  Rodando comando · 1m 12s
-```
+![Claude TOPBAR: o mascote na barra de menus avisando que o Claude terminou](docs/capa.png)
+
+![Mascote trabalhando na barra de menus](docs/trabalhando.gif)
 
 ## O que ele mostra
+
+![Os quatro estados: pronto, trabalhando, precisa de você e feito](docs/estados.png)
 
 | Estado | Na barra |
 |---|---|
@@ -19,6 +21,8 @@ Feito por **Fábio Domiciano** · Instagram [@ofabiodomiciano](https://instagram
 
 - **Modelo em uso** numa etiqueta ao lado do mascote (Opus, Sonnet, Haiku...).
 - **Balão que desce** embaixo do mascote quando o Claude termina ou precisa de você. Clique nele para ir direto à sessão.
+![Balão avisando que o Claude precisa de permissão](docs/permissao.png)
+
 - **Várias sessões?** Escolha qual acompanhar pelo menu, ou deixe no automático (mostra a que precisa de atenção).
 
 ## Como usar
@@ -74,6 +78,10 @@ Remove os hooks, o app e devolve o seu statusline original.
 3. O app (Swift + AppKit, sem dependências) lê esses arquivos e desenha o mascote 20 vezes por segundo.
 
 Nada sai do seu computador.
+
+## Imagens do README
+
+As imagens são geradas pelo próprio código de desenho do app: `tools/readme-art/render.sh` (precisa de `ffmpeg`).
 
 ## Créditos
 

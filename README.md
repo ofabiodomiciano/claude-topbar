@@ -1,6 +1,6 @@
 # Claude TOPBAR
 
-Um mascotinho no **topo da tela** — na barra de menus do Mac ou numa pílula flutuante no Windows — que mostra, em tempo real, o que o **Claude Code** está fazendo — sem precisar ficar olhando o terminal.
+Um mascotinho no **topo da tela** (na barra de menus do Mac ou numa pílula flutuante no Windows) que mostra, em tempo real, o que o **Claude Code** está fazendo, sem precisar ficar olhando o terminal.
 
 Feito por **Fábio Domiciano** · Instagram [@ofabiodomiciano](https://instagram.com/ofabiodomiciano)
 

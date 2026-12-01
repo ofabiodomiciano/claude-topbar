@@ -1,0 +1,86 @@
+# Claude TOPBAR
+
+Um mascotinho na **barra de menus do Mac** que mostra, em tempo real, o que o **Claude Code** está fazendo — sem precisar ficar olhando o terminal.
+
+Feito por **Fábio Domiciano** · Instagram [@ofabiodomiciano](https://instagram.com/ofabiodomiciano)
+
+```
+[🦀] [Opus 5.5]  Forjando...  Rodando comando · 1m 12s
+```
+
+## O que ele mostra
+
+| Estado | Na barra |
+|---|---|
+| **Pronto** | mascote parado, piscando |
+| **Trabalhando** | mascote martelando + o que o Claude está fazendo e há quanto tempo |
+| **Precisa de você** | texto em laranja + balão avisando que o Claude pediu permissão |
+| **Feito!** | comemoração com bandeira + balão "Claude terminou!" com o tempo total |
+
+- **Modelo em uso** numa etiqueta ao lado do mascote (Opus, Sonnet, Haiku...).
+- **Balão que desce** embaixo do mascote quando o Claude termina ou precisa de você. Clique nele para ir direto à sessão.
+- **Várias sessões?** Escolha qual acompanhar pelo menu, ou deixe no automático (mostra a que precisa de atenção).
+
+## Como usar
+
+- **Clique** no mascote → vai para a janela onde o Claude está rodando (Terminal, iTerm, VS Code, app do Claude...).
+- **Clique direito** (ou ⌥/⌃ + clique) → menu com:
+  - projeto e branch, modelo e esforço, contexto usado
+  - uso do plano nas últimas 5h e na semana (quando o Claude Code roda no terminal com assinatura)
+  - escolher a sessão para acompanhar
+  - quando mostrar o texto (sempre / só quando ativo / nunca), mostrar ou não o modelo, ligar/desligar o balão
+  - testar as animações
+
+## Instalar
+
+Precisa de macOS 13 ou mais novo e das ferramentas de linha de comando do Xcode (`xcode-select --install`).
+
+```bash
+git clone https://github.com/ofabiodomiciano/claude-topbar.git
+cd claude-topbar
+./install.sh
+```
+
+O instalador compila o app, adiciona os hooks no `~/.claude/settings.json` (com backup em `settings.json.topbar-backup`) e abre o mascote na barra.
+
+Para abrir sozinho sempre que você entrar no Mac:
+
+```bash
+./install.sh --login
+```
+
+**Já tem um statusline?** Ele continua aparecendo igualzinho: a TOPBAR só "escuta" os dados que o Claude Code manda para ele.
+
+**Mac com notch e barra cheia?** Se o mascote sumir atrás do notch, use clique direito → *Texto na barra* → *Só quando estiver ativo* ou *Nunca*.
+
+## Atualizar
+
+```bash
+git pull && ./install.sh
+```
+
+## Desinstalar
+
+```bash
+./install.sh --uninstall
+```
+
+Remove os hooks, o app e devolve o seu statusline original.
+
+## Como funciona
+
+1. Hooks do Claude Code (`hooks/topbar-hook.sh`) gravam o estado de cada sessão em `~/.claude/topbar/`.
+2. O statusline (`hooks/topbar-statusline.sh`) guarda o limite de contexto e o uso do plano.
+3. O app (Swift + AppKit, sem dependências) lê esses arquivos e desenha o mascote 20 vezes por segundo.
+
+Nada sai do seu computador.
+
+## Créditos
+
+O mascote e suas animações vêm do [touchbar-claude](https://github.com/nokzon/touchbar-claude), de Janelle Tan (licença MIT), que mostrava tudo isso na Touch Bar. O Claude TOPBAR leva a ideia para a barra de menus — para quem não tem Touch Bar — com código reescrito, balões, seleção de sessão e tudo em português.
+
+Este projeto não é afiliado à Anthropic. "Claude" é marca da Anthropic.
+
+## Licença
+
+MIT — veja [LICENSE](LICENSE).

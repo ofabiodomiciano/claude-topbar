@@ -54,13 +54,14 @@ let barH: CGFloat = 34
 
 /// Desenha a barra de menus e devolve o retângulo do item da TOPBAR.
 @discardableResult
-func menuBar(_ c: CGContext, width w: CGFloat, y: CGFloat = 0, scene: Scene, text t: String, model: String) -> CGRect {
+func menuBar(_ c: CGContext, width w: CGFloat, y: CGFloat = 0, scene: Scene, text t: String, model: String, appMenus: Bool = true) -> CGRect {
     c.setFillColor(CGColor(gray: 0.08, alpha: 0.55))
     c.fill(CGRect(x: 0, y: y, width: w, height: barH))
     // Lado esquerdo: menus de um app qualquer.
     var x: CGFloat = 18
     symbol("apple.logo", CGRect(x: x, y: y, width: 16, height: barH)); x += 34
-    for (i, m) in ["Terminal", "Shell", "Editar", "Visualizar", "Janela", "Ajuda"].enumerated() {
+    let menus: [String] = appMenus ? ["Terminal", "Shell", "Editar", "Visualizar", "Janela", "Ajuda"] : ["Terminal"]
+    for (i, m) in menus.enumerated() {
         x += text(m, .systemFont(ofSize: 13.5, weight: i == 0 ? .bold : .regular), .white, at: CGPoint(x: x, y: y + 8)) + 20
     }
     // Lado direito: relógio e ícones do sistema.
@@ -161,7 +162,7 @@ for f in 0..<120 {
     let secs = 72 + Int(t)
     render(760, barH, to: String(format: "\(out)/frames/f%03d.png", f)) { c in
         wallpaper(c, CGRect(x: -340, y: -60, width: 1100, height: 250))
-        menuBar(c, width: 760, scene: scene(.working, t), text: "\(verb)\(dots) Rodando comando · \(secs / 60)m \(secs % 60)s", model: "Opus 5.5")
+        menuBar(c, width: 760, scene: scene(.working, t), text: "\(verb)\(dots) Rodando comando · \(secs / 60)m \(secs % 60)s", model: "Opus 5.5", appMenus: false)
     }
 }
 print("ok")

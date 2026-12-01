@@ -160,9 +160,9 @@ for f in 0..<120 {
     let dots = String(repeating: ".", count: Int(t * 2.5) % 4).padding(toLength: 3, withPad: " ", startingAt: 0)
     let verb = verbs[min(verbs.count - 1, Int(t / 2))]
     let secs = 72 + Int(t)
-    render(760, barH, to: String(format: "\(out)/frames/f%03d.png", f)) { c in
-        wallpaper(c, CGRect(x: -340, y: -60, width: 1100, height: 250))
-        menuBar(c, width: 760, scene: scene(.working, t), text: "\(verb)\(dots) Rodando comando · \(secs / 60)m \(secs % 60)s", model: "Opus 5.5", appMenus: false)
+    render(1100, barH, to: String(format: "\(out)/frames/f%03d.png", f)) { c in
+        wallpaper(c, CGRect(x: 0, y: -60, width: 1100, height: 250))
+        menuBar(c, width: 1100, scene: scene(.working, t), text: "\(verb)\(dots) Rodando comando · \(secs / 60)m \(secs % 60)s", model: "Opus 5.5")
     }
 }
 print("ok")
